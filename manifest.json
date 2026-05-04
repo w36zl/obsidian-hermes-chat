@@ -1,0 +1,9 @@
+{
+  "id": "hermes-chat",
+  "name": "Hermes Chat",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Chat with your Hermes Agent profiles from a sidebar panel. Supports multiple profiles, streaming responses, and Tailscale connectivity.",
+  "author": "Hermes",
+  "isDesktopOnly": false
+}

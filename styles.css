@@ -1,0 +1,253 @@
+/* ── Hermes Chat Plugin Styles ─────────────────────────────────────── */
+
+/* Container */
+.hermes-chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Header */
+.hermes-header {
+    padding: 12px 14px 8px;
+    border-bottom: 1px solid var(--background-modifier-border);
+    flex-shrink: 0;
+}
+
+.hermes-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-normal);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.hermes-host-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.hermes-host-input {
+    flex: 0 0 140px;
+    padding: 4px 8px;
+    font-size: 12px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    background: var(--background-primary);
+    color: var(--text-normal);
+}
+
+.hermes-profile-select {
+    flex: 1;
+    padding: 4px 6px;
+    font-size: 12px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    background: var(--background-primary);
+    color: var(--text-normal);
+    cursor: pointer;
+}
+
+/* API key row */
+.hermes-key-row {
+    margin-top: 6px;
+}
+
+.hermes-key-input {
+    width: 100%;
+    padding: 4px 8px;
+    font-size: 11px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    background: var(--background-primary);
+    color: var(--text-muted);
+    box-sizing: border-box;
+}
+
+/* Chat area */
+.hermes-chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Messages */
+.hermes-message {
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    animation: hermes-fade-in 0.2s ease;
+}
+
+@keyframes hermes-fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.hermes-system {
+    align-items: center;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 4px 20px;
+    line-height: 1.5;
+}
+
+.hermes-system code {
+    font-size: 10px;
+    background: var(--background-modifier-hover);
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+.hermes-user {
+    align-items: flex-end;
+}
+
+.hermes-assistant {
+    align-items: flex-start;
+}
+
+/* Bubbles */
+.hermes-bubble {
+    max-width: 95%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.hermes-bubble-user {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+    border-bottom-right-radius: 4px;
+}
+
+.hermes-bubble-assistant {
+    background: var(--background-modifier-hover);
+    color: var(--text-normal);
+    border-bottom-left-radius: 4px;
+}
+
+.hermes-role-label {
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 3px;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.hermes-content {
+    font-size: 13px;
+    white-space: pre-wrap;
+    line-height: 1.55;
+}
+
+.hermes-content code {
+    font-size: 11px;
+    background: var(--background-modifier-border);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: var(--font-monospace);
+}
+
+.hermes-content a {
+    color: var(--text-accent);
+    text-decoration: underline;
+}
+
+.hermes-content strong {
+    font-weight: 600;
+}
+
+/* Streaming indicator */
+.hermes-streaming .hermes-bubble {
+    position: relative;
+}
+
+.hermes-streaming .hermes-content::after {
+    content: "▊";
+    animation: hermes-cursor-blink 0.8s infinite;
+    color: var(--text-accent);
+    font-weight: bold;
+}
+
+@keyframes hermes-cursor-blink {
+    0%, 50%  { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Input area */
+.hermes-input-row {
+    display: flex;
+    gap: 6px;
+    padding: 8px 10px;
+    border-top: 1px solid var(--background-modifier-border);
+    flex-shrink: 0;
+    align-items: flex-end;
+}
+
+.hermes-input {
+    flex: 1;
+    resize: none;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-family: var(--font-text);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    background: var(--background-primary);
+    color: var(--text-normal);
+    min-height: 36px;
+    max-height: 150px;
+    line-height: 1.4;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.hermes-input:focus {
+    border-color: var(--interactive-accent);
+    box-shadow: 0 0 0 1px var(--interactive-accent);
+}
+
+.hermes-send-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.15s;
+    height: 36px;
+}
+
+.hermes-send-btn:hover {
+    opacity: 0.85;
+}
+
+.hermes-send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Scrollbar styling */
+.hermes-chat::-webkit-scrollbar {
+    width: 6px;
+}
+
+.hermes-chat::-webkit-scrollbar-thumb {
+    background: var(--background-modifier-border);
+    border-radius: 3px;
+}
+
+.hermes-chat::-webkit-scrollbar-track {
+    background: transparent;
+}
